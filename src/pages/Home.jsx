@@ -43,7 +43,7 @@ export default function Home() {
       <div className="landing__inner">
         <header className="landing__top">
           <FdcMark light />
-          <span className="landing__program">Global Business and Finance Program</span>
+          <span className="landing__program">Global Business Foundation Program</span>
         </header>
 
         <h1 className="landing__title">Global Mindset Survey</h1>

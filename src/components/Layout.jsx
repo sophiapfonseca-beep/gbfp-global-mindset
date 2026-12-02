@@ -36,7 +36,7 @@ export default function Layout() {
       </main>
       <footer className="footer">
         <div className="wrap footer__inner">
-          <span>© {new Date().getFullYear()} Fundação Dom Cabral · Global Business and Finance Program</span>
+          <span>© {new Date().getFullYear()} Fundação Dom Cabral · Global Business Foundation Program</span>
           <span>Global Mindset framework: Javidan &amp; Bowen (2013)</span>
         </div>
       </footer>
