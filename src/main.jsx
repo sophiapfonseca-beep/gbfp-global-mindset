@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-sans/600.css';
 import './styles.css';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
+const Direct = lazy(() => import('./pages/Direct.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const Result = lazy(() => import('./pages/Result.jsx')); // charts load only on the report page
 import NotFound from './pages/NotFound.jsx';
@@ -23,6 +24,14 @@ createRoot(document.getElementById('root')).render(
             element={
               <Suspense fallback={<div className="wrap state" aria-busy="true"><div className="loader"><span /><span /><span /></div></div>}>
                 <Result />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/r"
+            element={
+              <Suspense fallback={null}>
+                <Direct />
               </Suspense>
             }
           />

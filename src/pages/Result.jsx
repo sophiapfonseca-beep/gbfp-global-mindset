@@ -95,7 +95,7 @@ export default function Result() {
   return <Report data={state.data} justProcessed={waited} />;
 }
 
-function StateMessage({ title, children, retry }) {
+export function StateMessage({ title, children, retry }) {
   return (
     <section className="wrap state" role="alert">
       <h1 className="state__title">{title}</h1>
@@ -110,7 +110,7 @@ function StateMessage({ title, children, retry }) {
   );
 }
 
-function Report({ data, justProcessed }) {
+export function Report({ data, justProcessed }) {
   const { scores, participantName, submittedAt, isTest } = data;
   const view = useMemo(() => interpret(scores), [scores]);
   const [copied, setCopied] = useState(false);

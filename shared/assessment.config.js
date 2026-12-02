@@ -133,3 +133,13 @@ export const BANDS = [
  * otherwise → "uneven profile".
  */
 export const BALANCE_THRESHOLDS = { balanced: 10, moderate: 20 };
+
+/**
+ * DIRECT MODE (/r page) — the Tally form redirects with its own calculated
+ * sums in the address, e.g. /r?n=Ana&i=9&e=5&s=11
+ *   n = participant name, i = Intellectual Score, e = Emotional Score
+ *   (shown as Psychological Capital), s = Social Score.
+ * Each sum comes from 3 questions worth 1–4 points, so it ranges 3–12 and is
+ * shown as 0–100: (sum − min) / (max − min) × 100.
+ */
+export const DIRECT_SUM_RANGE = { min: 3, max: 12 };
