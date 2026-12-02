@@ -3,15 +3,23 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { createToken, rememberToken, lastToken, buildFormUrl, TALLY_FORM_URL } from '../lib/session.js';
 import { DIMENSION_INFO } from '../../shared/interpretation.js';
 import { DIMENSIONS } from '../../shared/assessment.config.js';
+import Direct from './Direct.jsx';
+
+// Static hosting (GitHub Pages): no server, results come from the Tally redirect.
+const STATIC = import.meta.env.VITE_STATIC === '1';
 
 export default function Home() {
   const [params] = useSearchParams();
   const testMode = params.get('test') === '1';
   const [starting, setStarting] = useState(false);
-  const previous = lastToken();
+  const previous = STATIC ? null : lastToken();
+
+  // The Tally redirect lands here with the scores in the address (?n=…&i=…&e=…&s=…).
+  if (params.has('i') || params.has('e') || params.has('s')) return <Direct />;
 
   function start() {
     setStarting(true);
+    if (STATIC) return window.location.assign(TALLY_FORM_URL);
     const token = createToken();
     rememberToken(token);
     window.location.assign(buildFormUrl(token, { test: testMode }));
@@ -28,7 +36,7 @@ export default function Home() {
           personalised report with your profile across the three dimensions of Global Mindset.
         </p>
 
-        {testMode && (
+        {testMode && !STATIC && (
           <p className="notice notice--test" role="status">
             Test mode: responses submitted from this page are stored and displayed as test data.
           </p>

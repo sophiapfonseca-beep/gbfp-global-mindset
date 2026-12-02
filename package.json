@@ -12,7 +12,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
-    "e2e": "node scripts/local-e2e.mjs"
+    "e2e": "node scripts/local-e2e.mjs",
+    "build:pages": "VITE_STATIC=1 VITE_BASE=/gbfp-global-mindset/ VITE_TALLY_FORM_URL=https://tally.so/r/rDAPrv vite build --outDir docs --emptyOutDir && cp docs/index.html docs/404.html && touch docs/.nojekyll"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.1",
