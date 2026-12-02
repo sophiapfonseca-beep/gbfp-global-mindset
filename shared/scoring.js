@@ -25,6 +25,27 @@ function leadingNumber(text) {
   return m ? Number(m[1].replace(',', '.')) : null;
 }
 
+/** Normalises a question text for matching: case, spaces, trailing punctuation. */
+export function normalizeText(text) {
+  return String(text ?? '')
+    .normalize('NFKC')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\s.:;!?]+$/, '')
+    .toLowerCase();
+}
+
+let textIndexCache = { source: null, index: null };
+function textIndex(config) {
+  if (textIndexCache.source !== config.QUESTION_TEXT_MAP) {
+    const index = new Map();
+    for (const [text, m] of Object.entries(config.QUESTION_TEXT_MAP ?? {})) index.set(normalizeText(text), m);
+    textIndexCache = { source: config.QUESTION_TEXT_MAP, index };
+  }
+  return textIndexCache.index;
+}
+
 /** Resolves which dimension an item belongs to, or null if not scored. */
 export function resolveMapping(key, label, config = defaultConfig) {
   const byKey = config.QUESTION_KEY_MAP?.[key];
@@ -34,6 +55,12 @@ export function resolveMapping(key, label, config = defaultConfig) {
       throw new ScoringError(`QUESTION_KEY_MAP["${key}"] points to unknown dimension "${byKey.dimension}"`);
     }
     return { dimension: dim.id, reverse: Boolean(byKey.reverse), code: key };
+  }
+  const byText = textIndex(config).get(normalizeText(label));
+  if (byText) {
+    const dim = config.DIMENSIONS.find((d) => d.id === byText.dimension);
+    if (!dim) throw new ScoringError(`QUESTION_TEXT_MAP points to unknown dimension "${byText.dimension}"`);
+    return { dimension: dim.id, reverse: Boolean(byText.reverse), code: `${dim.code}:${normalizeText(label).slice(0, 40)}` };
   }
   if (config.ENABLE_LABEL_CODES) {
     const m = LABEL_CODE_RE.exec(String(label ?? ''));

@@ -13,7 +13,7 @@
  */
 
 /** Change this string every time you change the scoring rules. */
-export const SCORING_VERSION = '1.0.0';
+export const SCORING_VERSION = '1.1.0';
 
 /**
  * >>> FILL IN <<<  Answer scale used by the scored questions in Tally.
@@ -21,7 +21,11 @@ export const SCORING_VERSION = '1.0.0';
  * Example: a 1–5 Likert scale → { min: 1, max: 5 }; 1–7 → { min: 1, max: 7 }.
  * Answers outside this range are rejected (the webhook returns 422).
  */
-export const SCALE = { min: 1, max: 5 };
+export const SCALE = { min: 1, max: 4 };
+// GBFP questionnaire: 4 options per question, scored by their position:
+// 1 = "I don't feel capable at the moment." … 4 = "I feel very capable at the moment."
+// With 3 questions per capital, the raw sum per capital ranges from 3 to 12,
+// which the report shows on a 0–100 scale: (sum − 3) / 9 × 100.
 
 /**
  * The three dimensions (Javidan & Bowen, 2013).
@@ -64,6 +68,26 @@ export const QUESTION_KEY_MAP = {
   // 'question_xxxxxx': { dimension: 'intellectual' },
   // 'question_yyyyyy': { dimension: 'psychological', reverse: true },
   // 'question_zzzzzz': { dimension: 'social' },
+};
+
+/**
+ * METHOD C — Mapping by the exact question text (used by the GBFP form).
+ * Matching ignores upper/lower case, extra spaces and the final full stop.
+ * If you edit a question's wording in Tally, edit it here too.
+ */
+export const QUESTION_TEXT_MAP = {
+  // Intellectual Capital
+  'Keep up with global trends that may impact the industry in which I operate': { dimension: 'intellectual' },
+  'Quickly understand complex topics and explain them simply to others': { dimension: 'intellectual' },
+  'Know the culture, geography, history, politics, and major events of various countries': { dimension: 'intellectual' },
+  // Psychological Capital ("Emotional Capital" in the GBFP questionnaire)
+  'Be interested in interacting with people from different cultures or living in other countries': { dimension: 'psychological' },
+  'Feel comfortable in unpredictable and challenging situations': { dimension: 'psychological' },
+  'Believe in my ability to overcome challenging situations': { dimension: 'psychological' },
+  // Social Capital
+  'Understand and work well with people from other international cultures': { dimension: 'social' },
+  'Build a strong network of connections with highly influential people': { dimension: 'social' },
+  'Enjoy talking to unfamiliar people and those with viewpoints different from my own': { dimension: 'social' },
 };
 
 /** Method B on/off. */

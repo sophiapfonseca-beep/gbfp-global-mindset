@@ -9,7 +9,7 @@ import { StoreConflict } from './store.js';
 
 const MAX_BODY_BYTES = 512 * 1024;
 
-export async function handleWebhook(req, { store, env, log = console }) {
+export async function handleWebhook(req, { store, env, log = console, config }) {
   if (req.method !== 'POST') return json(405, { error: 'Method not allowed' }, { Allow: 'POST' });
 
   const secret = env.TALLY_SIGNING_SECRET;
@@ -41,7 +41,7 @@ export async function handleWebhook(req, { store, env, log = console }) {
 
   let result;
   try {
-    result = scoreSubmission(payload);
+    result = scoreSubmission(payload, config);
   } catch (err) {
     if (err instanceof ScoringError) {
       log.error(`[webhook] scoring error: ${err.message}`);

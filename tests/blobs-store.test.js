@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { BlobsServer } from '@netlify/blobs/server';
 import { handleWebhook, handleGetResult, handleAdmin } from '../netlify/lib/handlers.js';
 import { blobsStore } from '../netlify/lib/store.js';
+import * as baseConfig from '../shared/assessment.config.js';
 import { buildPayload, sign, newToken, silentLog, TEST_SECRET } from './fixtures.js';
 
 const dir = await mkdtemp(join(tmpdir(), 'gm-blobs-'));
@@ -24,6 +25,7 @@ after(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
+const c5 = { ...baseConfig, SCALE: { min: 1, max: 5 } };
 const env = { TALLY_SIGNING_SECRET: TEST_SECRET, ADMIN_KEY: 'admin-key-for-tests-only-123456' };
 const hook = (p) => {
   const body = JSON.stringify(p);
@@ -35,8 +37,8 @@ test('Netlify Blobs store: full flow, idempotency, token reuse, admin', async ()
   const token = newToken();
   const p = buildPayload({ answers: { IC1: 5, IC2: 3, PC1: 4, SC1: 2 }, name: 'Test Blobs', token });
 
-  assert.equal((await (await handleWebhook(hook(p), { store, env, log: silentLog })).json()).status, 'stored');
-  assert.equal((await (await handleWebhook(hook(p), { store, env, log: silentLog })).json()).status, 'duplicate');
+  assert.equal((await (await handleWebhook(hook(p), { store, env, log: silentLog, config: c5 })).json()).status, 'stored');
+  assert.equal((await (await handleWebhook(hook(p), { store, env, log: silentLog, config: c5 })).json()).status, 'duplicate');
 
   const res = await (await handleGetResult(new Request(`https://s/api/result?t=${token}`), { store })).json();
   assert.equal(res.participantName, 'Test Blobs');
@@ -44,7 +46,7 @@ test('Netlify Blobs store: full flow, idempotency, token reuse, admin', async ()
 
   // Same link used for a second submission → first result stays on the link.
   const p2 = buildPayload({ answers: { IC1: 1, PC1: 1, SC1: 1 }, token });
-  assert.equal((await (await handleWebhook(hook(p2), { store, env, log: silentLog })).json()).status, 'stored_without_link');
+  assert.equal((await (await handleWebhook(hook(p2), { store, env, log: silentLog, config: c5 })).json()).status, 'stored_without_link');
   const again = await (await handleGetResult(new Request(`https://s/api/result?t=${token}`), { store })).json();
   assert.equal(again.scores.overall, 58.3);
 

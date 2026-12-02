@@ -40,51 +40,24 @@ gbfp-global-mindset/
 
 ---
 
-## 2. O que VOCÊ precisa preencher (não foi inventado)
+## 2. Configuração do questionário GBFP (já preenchida)
 
-Tudo fica em **`shared/assessment.config.js`**, marcado com `>>> FILL IN <<<`.
+Tudo fica em **`shared/assessment.config.js`**. Para o questionário atual do GBFP, já está configurado assim:
 
-| Item | O que definir | Padrão atual |
-|---|---|---|
-| `SCALE` | Escala das perguntas pontuadas (ex.: Likert 1–5 ou 1–7) | `1–5` — **confirme** |
-| Mapeamento das perguntas | Qual pergunta pertence a qual dimensão, e quais são invertidas | Método B (códigos no texto) ativo; nenhuma chave cadastrada |
-| Número de perguntas | **Não precisa configurar**: toda pergunta mapeada conta | — |
-| `BANDS` | Faixas descritivas usadas na interpretação | Emerging 0–39, Developing 40–59, Established 60–79, Advanced 80–100 — **ajuste se o programa tiver as suas** |
-| `DIMENSIONS[].weight` | Peso de cada dimensão no resultado geral | Pesos iguais |
-| Campo de nome | Como o nome é identificado | Primeiro campo de texto cujo rótulo contém "name"/"nome" |
+| Item | Valor |
+|---|---|
+| Perguntas | 9 (3 por capital), tipo dropdown, identificadas pelo **texto exato** (`QUESTION_TEXT_MAP`) |
+| Escala | 4 opções por pergunta, pela posição: "I don't feel capable" = 1 … "I feel very capable" = 4 |
+| Soma por capital | de 3 a 12 → convertida para 0–100: `(soma − 3) / 9 × 100` |
+| Resultado geral | média das três dimensões |
+| "Emotional Capital" do questionário | exibido no relatório como **Psychological Capital** (Javidan & Bowen, 2013) |
+| `BANDS` | faixas descritivas da interpretação: Emerging 0–39, Developing 40–59, Established 60–79, Advanced 80–100 (ajuste se quiser) |
 
-### Como o cálculo funciona
+Os campos calculados do Tally ("Intellectual Score" etc.) não são necessários: o site recalcula a partir de cada resposta.
 
-1. Cada resposta é convertida para 0–100: `(resposta − mín) / (máx − mín) × 100`.
-2. Itens invertidos: `100 − valor`.
-3. Pontuação da dimensão = média dos seus itens.
-4. Resultado geral = média ponderada das três dimensões (pesos iguais por padrão).
+**Se mudar o texto de uma pergunta no Tally, mude também em `QUESTION_TEXT_MAP`.** A comparação ignora maiúsculas, espaços extras e o ponto final. Se uma pergunta não for reconhecida, a resposta é recusada com uma mensagem clara no log da função (Netlify → Logs → Functions → tally-webhook) e o Tally tenta reenviar. Depois de corrigir e publicar, ela é processada.
 
-Exemplo com escala 1–5: respostas 5, 4, 3 → 100, 75, 50 → dimensão = 75.
-
-### Mapeamento das perguntas — escolha um método
-
-**Método A — por chave do campo Tally (recomendado; o participante não vê nada).**
-Depois de criar o formulário e configurar o webhook (seção 4), envie uma resposta de teste. Em Tally → *Integrations* → *Webhooks* → *Events*, abra o evento: cada pergunta aparece com `"key": "question_xxxxx"`. Copie as chaves para:
-
-```js
-export const QUESTION_KEY_MAP = {
-  'question_mVGEg3': { dimension: 'intellectual' },
-  'question_3EKz4n': { dimension: 'psychological', reverse: true },
-  'question_w4Q7lo': { dimension: 'social' },
-  // …uma linha por pergunta
-};
-```
-
-Se usar só o Método A, defina `ENABLE_LABEL_CODES = false`.
-
-**Método B — código no início do texto da pergunta.** Comece cada pergunta no Tally com `IC1.`, `PC1.`, `SC1.`… (Intellectual / Psychological / Social Capital). Um `R` no final marca item invertido: `PC4R.`. Simples, mas o código fica visível para o participante.
-
-> Tipos de pergunta suportados: **Linear scale** (recomendado), Rating, Multiple choice/Dropdown (o número no início da opção, ex. "4 – Agree", ou a posição da opção) e Matrix (uma linha = um item). Os testes cobrem todos, mas apenas o formato *Linear scale* segue exatamente a documentação pública do Tally; se usar Matrix, faça o teste da seção 6 antes da aplicação real.
-
-Se faltar resposta mapeada para alguma dimensão, ou se uma resposta estiver fora da escala, o webhook **recusa** a submissão com uma mensagem clara (visível no log da função no Netlify). O Tally tenta reenviar automaticamente; depois de corrigir a configuração e publicar, a resposta é processada.
-
-Depois de qualquer mudança nas regras, altere `SCORING_VERSION` (cada resultado grava a versão usada).
+Ao mudar as regras de cálculo, altere `SCORING_VERSION` (cada resultado grava a versão usada). Também há outros métodos de mapeamento (por chave do campo Tally ou por código no início da pergunta), descritos no próprio arquivo.
 
 ---
 

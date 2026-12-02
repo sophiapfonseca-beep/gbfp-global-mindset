@@ -19,7 +19,8 @@ import { tmpdir } from 'node:os';
 import { BlobsServer } from '@netlify/blobs/server';
 import { handleWebhook, handleGetResult, handleAdmin } from '../netlify/lib/handlers.js';
 import { blobsStore } from '../netlify/lib/store.js';
-import { buildPayload, sign, newToken, TEST_SECRET } from '../tests/fixtures.js';
+import { sign, newToken, TEST_SECRET } from '../tests/fixtures.js';
+import { gbfpPayload } from '../tests/gbfp-form.js';
 
 const blobsServer = new BlobsServer({ directory: await mkdtemp(join(tmpdir(), 'gm-e2e-')), token: 'local' });
 const { port: blobsPort } = await blobsServer.start();
@@ -78,9 +79,9 @@ console.log(`Serving ${DIST} + functions on ${base}\n`);
 
 // ---- Fictitious test participants ------------------------------------------
 const participants = [
-  { name: 'TEST – Participant A', answers: { IC1: 5, IC2: 4, IC3: 4, IC4: 5, PC1: 3, PC2: 2, PC3R: 4, PC4: 3, SC1: 4, SC2: 4, SC3: 3, SC4: 5 } },
-  { name: 'TEST – Participant B', answers: { IC1: 2, IC2: 3, IC3: 2, PC1: 5, PC2: 5, PC3R: 1, SC1: 4, SC2: 5, SC3: 4 } },
-  { name: 'TEST – Participant C', answers: { IC1: 2, IC2: 2, PC1: 1, PC2: 2, SC1: 2, SC2: 3 } },
+  { name: 'TEST – Participant A', answers: { intellectual: [4, 4, 3], psychological: [2, 2, 3], social: [3, 4, 3] } },
+  { name: 'TEST – Participant B', answers: { intellectual: [2, 1, 2], psychological: [4, 4, 4], social: [3, 4, 4] } },
+  { name: 'TEST – Participant C', answers: { intellectual: [2, 2, 1], psychological: [1, 1, 2], social: [2, 2, 3] } },
 ];
 
 let failures = 0;
@@ -92,7 +93,7 @@ const check = (ok, msg) => {
 const links = [];
 for (const p of participants) {
   const token = newToken();
-  const payload = buildPayload({ answers: p.answers, name: p.name, token });
+  const payload = gbfpPayload({ answers: p.answers, name: p.name, token });
   const body = JSON.stringify(payload);
 
   // 1. Result requested BEFORE the webhook arrives → pending (the page will poll)
@@ -117,7 +118,7 @@ for (const p of participants) {
 const forged = await fetch(`${base}/api/tally-webhook`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', 'tally-signature': 'forged' },
-  body: JSON.stringify(buildPayload({ answers: { IC1: 5, PC1: 5, SC1: 5 }, token: newToken() })),
+  body: JSON.stringify(gbfpPayload({ answers: { intellectual: [4, 4, 4], psychological: [4, 4, 4], social: [4, 4, 4] }, token: newToken() })),
 });
 check(forged.status === 401, 'forged webhook rejected (401)');
 check((await fetch(`${base}/api/result?t=${'A'.repeat(43)}`)).status === 404, 'guessed token returns nothing (404)');

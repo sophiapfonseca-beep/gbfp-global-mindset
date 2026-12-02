@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { handleWebhook, handleGetResult, handleAdmin } from '../netlify/lib/handlers.js';
+import * as baseConfig from '../shared/assessment.config.js';
 import { buildPayload, sign, newToken, memoryStore, silentLog, TEST_SECRET } from './fixtures.js';
 
 const ADMIN_KEY = 'admin-key-for-tests-only-123456';
+const c5 = { ...baseConfig, SCALE: { min: 1, max: 5 } };
 const env = { TALLY_SIGNING_SECRET: TEST_SECRET, ADMIN_KEY };
 
 const admin = (body, key = ADMIN_KEY) =>
@@ -29,8 +31,8 @@ test('admin lists results, issues a new link (old one revoked) and deletes test 
   const store = memoryStore();
   const token = newToken();
   const p = buildPayload({ answers: { IC1: 4, PC1: 4, SC1: 4 }, name: 'Test Admin', token });
-  await handleWebhook(hook(p), { store, env, log: silentLog });
-  await handleWebhook(hook(buildPayload({ answers: { IC1: 2, PC1: 2, SC1: 2 }, test: null })), { store, env, log: silentLog });
+  await handleWebhook(hook(p), { store, env, log: silentLog, config: c5 });
+  await handleWebhook(hook(buildPayload({ answers: { IC1: 2, PC1: 2, SC1: 2 }, test: null })), { store, env, log: silentLog, config: c5 });
 
   const { rows } = await (await handleAdmin(admin({ action: 'list' }), { store, env })).json();
   assert.equal(rows.length, 2);
