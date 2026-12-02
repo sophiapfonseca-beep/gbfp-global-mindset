@@ -1,23 +1,23 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
-
-const LOGO_URL = (import.meta.env.VITE_LOGO_URL || '').trim();
+import FdcMark from './FdcMark.jsx';
 
 export default function Layout() {
-  const { search } = useLocation();
+  const { search, pathname } = useLocation();
   const isResult = /[?&](i|e|s)=/.test(search);
+  // The landing page draws its own full-bleed purple design.
+  if ((pathname === '/' || pathname === '') && !isResult) {
+    return (
+      <div className="page page--plum">
+        <Outlet />
+      </div>
+    );
+  }
   return (
     <div className="page">
       <header className="topbar">
         <div className="topbar__inner">
-          <Link to="/" className="fdc-mark" aria-label="Fundação Dom Cabral — home">
-            {LOGO_URL ? (
-              <img src={LOGO_URL} alt="Fundação Dom Cabral" className="fdc-mark__img" />
-            ) : (
-              <>
-                <span className="fdc-mark__letters">FDC</span>
-                <span className="fdc-mark__name">Fundação<br />Dom<br />Cabral</span>
-              </>
-            )}
+          <Link to="/" className="fdc-link" aria-label="Fundação Dom Cabral — home">
+            <FdcMark />
           </Link>
           <h1 className="topbar__title">
             Global Mindset Assessment{isResult && <span className="topbar__sub"> / Results</span>}
