@@ -1,12 +1,14 @@
-const LOGO_URL = (import.meta.env.VITE_LOGO_URL || '').trim();
+const BASE = import.meta.env.BASE_URL;
 
-/** FDC wordmark (text). Set VITE_LOGO_URL to use the official logo file instead. */
+/** Official FDC logo: white version on purple backgrounds, colour version on light ones. */
 export default function FdcMark({ light = false }) {
-  if (LOGO_URL) return <img src={LOGO_URL} alt="Fundação Dom Cabral" className="fdc-mark__img" />;
   return (
-    <span className={`fdc-mark${light ? ' fdc-mark--light' : ''}`}>
-      <span className="fdc-mark__letters">FDC</span>
-      <span className="fdc-mark__name">Fundação<br />Dom<br />Cabral</span>
-    </span>
+    <img
+      src={`${BASE}brand/${light ? 'fdc-white' : 'fdc-color'}.png`}
+      alt="Fundação Dom Cabral"
+      className={`fdc-logo${light ? ' fdc-logo--light' : ''}`}
+      width="760"
+      height="170"
+    />
   );
 }
