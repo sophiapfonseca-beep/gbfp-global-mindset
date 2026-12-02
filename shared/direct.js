@@ -11,6 +11,7 @@ const round1 = (n) => Math.round(n * 10) / 10;
 export function parseDirectParams(searchParams, range = DIRECT_SUM_RANGE) {
   const get = (k) => (searchParams.get(k) ?? '').trim();
   const scores = {};
+  const sums = {};
   const problems = [];
   for (const d of DIMENSIONS) {
     const raw = get(PARAM[d.id]).replace(',', '.');
@@ -23,6 +24,7 @@ export function parseDirectParams(searchParams, range = DIRECT_SUM_RANGE) {
       problems.push(`${d.label}: ${n} is outside ${range.min}–${range.max}`);
       continue;
     }
+    sums[d.id] = n;
     scores[d.id] = round1(((n - range.min) / (range.max - range.min)) * 100);
   }
   if (problems.length) return { ok: false, problems };
@@ -35,6 +37,8 @@ export function parseDirectParams(searchParams, range = DIRECT_SUM_RANGE) {
       submittedAt: null,
       isTest: get('test') === '1',
       scores,
+      raw: sums,
+      range,
     },
   };
 }
