@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Gráfico de barras verticais (HTML/CSS) com a pontuação de cada capital na
- * escala original do questionário (3 a 12), eixo de 0 a 12.
+ * Vertical bar chart (HTML/CSS) with each capital's score on the
+ * questionnaire's original scale (3 to 12), axis from 0 to 12.
  */
 export default function BarChart({ bars, max = 12, ticks = [0, 3, 6, 9, 12] }) {
   const [grown, setGrown] = useState(false);
@@ -12,7 +12,7 @@ export default function BarChart({ bars, max = 12, ticks = [0, 3, 6, 9, 12] }) {
   }, []);
 
   return (
-    <figure className="bars" aria-label={bars.map((b) => `${b.label}: ${b.value} de ${max}`).join('; ')}>
+    <figure className="bars" aria-label={bars.map((b) => `${b.label}: ${b.value} out of ${max}`).join('; ')}>
       <div className="bars__plot" role="img" aria-hidden="true">
         <div className="bars__axis">
           {[...ticks].reverse().map((t) => (
@@ -45,7 +45,7 @@ export default function BarChart({ bars, max = 12, ticks = [0, 3, 6, 9, 12] }) {
       </div>
       <figcaption className="sr-only">
         <table>
-          <caption>Pontuação por capital (escala de 3 a 12)</caption>
+          <caption>Score per capital (scale from 3 to 12)</caption>
           <tbody>
             {bars.map((b) => (
               <tr key={b.label}>

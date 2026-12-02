@@ -257,7 +257,7 @@ main { flex: 1; }
 .btn--small:hover { border-color: var(--plum); }
 
 /* === GBFP layout (header, panel, bar chart) =========================== */
-:root { --rubik: 'Rubik', var(--sans); --lilac-tint: #f2eaf8; --plum-tint: #ece2f1; }
+:root { --rubik: 'Google Sans Variable', 'Google Sans', var(--sans); --lilac-tint: #f2eaf8; --plum-tint: #ece2f1; }
 body { font-family: var(--rubik); }
 .page { background: #fff; }
 

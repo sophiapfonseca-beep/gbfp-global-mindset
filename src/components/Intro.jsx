@@ -1,24 +1,24 @@
-/** Apresentação do Mindset Global (texto da equipe GBFP). */
+/** Global Mindset introduction (GBFP team text). */
 export default function Intro({ children }) {
   return (
     <div className="panel">
       <p>
-        O mindset global, de acordo com Javidan &amp; Bowen (2013), é o conjunto de características e atributos
-        individuais que ajudam um(a) gestor(a) a influenciar indivíduos, grupos e organizações em qualquer parte do
-        mundo. Ele é composto por três dimensões:
+        According to Javidan &amp; Bowen (2013), global mindset is the set of individual characteristics and attributes
+        that help a manager influence individuals, groups and organisations anywhere in the world. It is made up of
+        three dimensions:
       </p>
       <ul className="panel__list">
         <li>
-          <strong>Capital intelectual:</strong> diz respeito ao conhecimento de negócios em seu setor de atuação, à
-          capacidade analítica e ao conhecimento geral sobre outras culturas e acontecimentos ao redor do mundo.
+          <strong>Intellectual capital:</strong> business knowledge of your industry, analytical capacity, and general
+          knowledge of other cultures and of events around the world.
         </li>
         <li>
-          <strong>Capital emocional:</strong> diz respeito à paixão pela diversidade, ao gosto por aventura e por
-          desafios e à autoconfiança, necessários para atuar em um ambiente global.
+          <strong>Emotional capital:</strong> passion for diversity, a taste for adventure and challenge, and the
+          self-confidence needed to operate in a global environment.
         </li>
         <li>
-          <strong>Capital social:</strong> diz respeito à empatia com pessoas de outras culturas, à capacidade de
-          desenvolver redes de relacionamento e conversar com pessoas com perspectivas diferentes.
+          <strong>Social capital:</strong> empathy with people from other cultures, the ability to build networks, and
+          to engage in conversation with people who hold different perspectives.
         </li>
       </ul>
       {children}

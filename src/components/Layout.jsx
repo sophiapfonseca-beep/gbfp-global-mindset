@@ -9,7 +9,7 @@ export default function Layout() {
     <div className="page">
       <header className="topbar">
         <div className="topbar__inner">
-          <Link to="/" className="fdc-mark" aria-label="Fundação Dom Cabral — início">
+          <Link to="/" className="fdc-mark" aria-label="Fundação Dom Cabral — home">
             {LOGO_URL ? (
               <img src={LOGO_URL} alt="Fundação Dom Cabral" className="fdc-mark__img" />
             ) : (
@@ -20,7 +20,7 @@ export default function Layout() {
             )}
           </Link>
           <h1 className="topbar__title">
-            Diagnóstico Mindset Global{isResult && <span className="topbar__sub"> / Resultado</span>}
+            Global Mindset Assessment{isResult && <span className="topbar__sub"> / Results</span>}
           </h1>
           <span className="topbar__spacer" aria-hidden="true" />
         </div>
@@ -37,7 +37,7 @@ export default function Layout() {
       <footer className="footer">
         <div className="wrap footer__inner">
           <span>© {new Date().getFullYear()} Fundação Dom Cabral · Global Business and Finance Program</span>
-          <span>Modelo de Mindset Global: Javidan &amp; Bowen (2013)</span>
+          <span>Global Mindset framework: Javidan &amp; Bowen (2013)</span>
         </div>
       </footer>
     </div>

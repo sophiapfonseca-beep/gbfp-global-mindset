@@ -4,14 +4,14 @@ import { createToken, rememberToken, buildFormUrl, TALLY_FORM_URL } from '../lib
 import Intro from '../components/Intro.jsx';
 import Direct from './Direct.jsx';
 
-// Hospedagem estática (GitHub Pages): o resultado vem do redirecionamento do Tally.
+// Static hosting (GitHub Pages): results come from the Tally redirect.
 const STATIC = import.meta.env.VITE_STATIC === '1';
 
 export default function Home() {
   const [params] = useSearchParams();
   const [starting, setStarting] = useState(false);
 
-  // O Tally redireciona para cá com as pontuações no endereço (?n=…&i=…&e=…&s=…).
+  // The Tally redirect lands here with the scores in the address (?n=…&i=…&e=…&s=…).
   if (params.has('i') || params.has('e') || params.has('s')) return <Direct />;
 
   function start() {
@@ -26,22 +26,22 @@ export default function Home() {
     <section className="sheet">
       <Intro>
         <p>
-          Este diagnóstico leva poucos minutos. Ao final, você verá o seu resultado em cada uma das três dimensões,
-          em uma escala de 3 (baixo nível de mindset global) a 12 (alto nível de mindset global).
+          The assessment takes only a few minutes. When you finish, you will see your results for each of the three
+          dimensions, on a scale from 3 (low level of global mindset) to 12 (high level of global mindset).
         </p>
       </Intro>
 
       <div className="start-card">
         <div>
-          <h2 className="start-card__title">Pronto para começar?</h2>
-          <p>Responda com sinceridade: não existem respostas certas ou erradas.</p>
+          <h2 className="start-card__title">Ready to start?</h2>
+          <p>Answer honestly: there are no right or wrong answers.</p>
         </div>
         {TALLY_FORM_URL ? (
           <button type="button" className="btn btn--primary btn--lg" onClick={start} disabled={starting}>
-            {starting ? 'Abrindo o questionário…' : 'Iniciar diagnóstico'}
+            {starting ? 'Opening the questionnaire…' : 'Start the assessment'}
           </button>
         ) : (
-          <p className="notice notice--error" role="alert">O link do questionário ainda não foi configurado.</p>
+          <p className="notice notice--error" role="alert">The questionnaire link has not been configured yet.</p>
         )}
       </div>
     </section>

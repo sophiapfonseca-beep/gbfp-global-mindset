@@ -5,10 +5,10 @@ import Intro from '../components/Intro.jsx';
 import BarChart from '../components/BarChart.jsx';
 
 /**
- * Resultado montado a partir das somas que o Tally envia no redirecionamento:
+ * Results built from the sums the Tally form sends in its redirect address:
  * ?n=<nome>&i=<Intellectual Score>&e=<Emotional Score>&s=<Social Score>
  */
-const dateFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export default function Direct() {
   const [params] = useSearchParams();
@@ -18,7 +18,7 @@ export default function Direct() {
 
   useEffect(() => {
     const prev = document.title;
-    document.title = `Diagnóstico Mindset Global${name ? ` – ${name}` : ''}`;
+    document.title = `Global Mindset Assessment${name ? ` – ${name}` : ''}`;
     return () => {
       document.title = prev;
     };
@@ -28,13 +28,13 @@ export default function Direct() {
     return (
       <section className="sheet">
         <div className="panel panel--center">
-          <h2 className="panel__title">Não foi possível ler o seu resultado</h2>
+          <h2 className="panel__title">We could not read your results</h2>
           <p>
-            Esta página recebe as pontuações enviadas pelo questionário. Responda o diagnóstico novamente ou fale com a
-            equipe do programa.
+            This page receives the scores sent by the questionnaire. Please complete the assessment again or contact
+            the GBFP program team.
           </p>
-          <p className="muted small">Detalhe técnico: {parsed.problems.join('; ')}</p>
-          <Link className="btn btn--primary" to="/">Voltar ao início</Link>
+          <p className="muted small">Technical detail: {parsed.problems.join('; ')}</p>
+          <Link className="btn btn--primary" to="/">Back to start</Link>
         </div>
       </section>
     );
@@ -42,9 +42,9 @@ export default function Direct() {
 
   const { raw, range } = parsed.data;
   const bars = [
-    { label: 'Capital Intelectual', value: raw.intellectual, color: 'var(--lilac)' },
-    { label: 'Capital Emocional', value: raw.psychological, color: 'var(--plum)' },
-    { label: 'Capital Social', value: raw.social, color: 'var(--orange)' },
+    { label: 'Intellectual Capital', value: raw.intellectual, color: 'var(--lilac)' },
+    { label: 'Emotional Capital', value: raw.psychological, color: 'var(--plum)' },
+    { label: 'Social Capital', value: raw.social, color: 'var(--orange)' },
   ];
 
   async function copyLink() {
@@ -53,7 +53,7 @@ export default function Direct() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.prompt('Copie o link do seu resultado:', window.location.href);
+      window.prompt('Copy the link to your results:', window.location.href);
     }
   }
 
@@ -61,9 +61,9 @@ export default function Direct() {
     <section className="sheet">
       <Intro>
         <p>
-          Seu resultado foi calculado com base nas respostas à survey e indica o seu status de desenvolvimento do
-          mindset global em cada uma das dimensões que constituem esta competência, em uma escala que vai de{' '}
-          {range.min} (baixo nível de mindset global) a {range.max} (alto nível de mindset global).
+          Your results were calculated from your survey answers and indicate your current level of development in
+          each of the dimensions that make up this competency, on a scale from {range.min} (low level of global
+          mindset) to {range.max} (high level of global mindset).
         </p>
       </Intro>
 
@@ -75,14 +75,14 @@ export default function Direct() {
         <BarChart bars={bars} max={range.max} />
       </div>
 
-      <nav className="sheet__actions no-print" aria-label="Ações">
+      <nav className="sheet__actions no-print" aria-label="Actions">
         <button type="button" className="btn btn--primary" onClick={() => window.print()}>
-          Imprimir ou salvar em PDF
+          Print or save as PDF
         </button>
         <button type="button" className="btn btn--ghost" onClick={copyLink}>
-          {copied ? 'Link copiado' : 'Copiar link do resultado'}
+          {copied ? 'Link copied' : 'Copy link to results'}
         </button>
-        <Link className="btn btn--ghost" to="/">Voltar ao início</Link>
+        <Link className="btn btn--ghost" to="/">Back to start</Link>
       </nav>
     </section>
   );
