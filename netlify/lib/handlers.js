@@ -3,7 +3,7 @@
  * same code runs in production (Netlify Blobs) and in the automated tests.
  */
 import { scoreSubmission, ScoringError } from '../../shared/scoring.js';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { verifyTallySignature, hashToken, isValidToken, json, safeEqual } from './security.js';
 import { StoreConflict } from './store.js';
 
@@ -23,11 +23,12 @@ export async function handleWebhook(req, { store, env, log = console, config }) 
 
   const signature = req.headers.get('tally-signature');
   if (!verifyTallySignature(raw, signature, secret)) {
-    log.warn(
+    log.error(
       signature
         ? '[webhook] rejected: tally-signature does not match — the Signing secret in Tally differs from TALLY_SIGNING_SECRET'
         : '[webhook] rejected: no tally-signature header — turn on "Signing secret" in the Tally webhook settings',
     );
+    log.error(`[webhook] diagnostics: ${diagnostics(raw, secret, signature)}`);
     return json(401, { error: 'Invalid signature' });
   }
 
@@ -191,4 +192,19 @@ export async function handleAdmin(req, { store, env }) {
     default:
       return json(400, { error: 'Unknown action' });
   }
+}
+
+/** Non-sensitive troubleshooting summary: never logs answers, names or secrets. */
+function diagnostics(raw, secret, signature) {
+  const fp = createHash('sha256').update(secret).digest('hex').slice(0, 8);
+  const parts = [`secretFingerprint=${fp}`, `secretLength=${secret.length}`, `signatureHeader=${signature ? 'present' : 'absent'}`];
+  try {
+    const fields = JSON.parse(raw)?.data?.fields ?? [];
+    const hidden = fields.filter((f) => f.type === 'HIDDEN_FIELDS');
+    parts.push(`hiddenFields=[${hidden.map((f) => `${f.label}:${f.value ? 'filled' : 'empty'}`).join(', ')}]`);
+    parts.push(`fieldTypes=[${fields.map((f) => f.type).join(',')}]`);
+  } catch {
+    parts.push('body=not-json');
+  }
+  return parts.join(' ');
 }
