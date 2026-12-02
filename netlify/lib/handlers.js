@@ -21,8 +21,13 @@ export async function handleWebhook(req, { store, env, log = console, config }) 
   const raw = await req.text();
   if (Buffer.byteLength(raw, 'utf8') > MAX_BODY_BYTES) return json(413, { error: 'Payload too large' });
 
-  if (!verifyTallySignature(raw, req.headers.get('tally-signature'), secret)) {
-    log.warn('[webhook] rejected: invalid or missing tally-signature');
+  const signature = req.headers.get('tally-signature');
+  if (!verifyTallySignature(raw, signature, secret)) {
+    log.warn(
+      signature
+        ? '[webhook] rejected: tally-signature does not match — the Signing secret in Tally differs from TALLY_SIGNING_SECRET'
+        : '[webhook] rejected: no tally-signature header — turn on "Signing secret" in the Tally webhook settings',
+    );
     return json(401, { error: 'Invalid signature' });
   }
 
