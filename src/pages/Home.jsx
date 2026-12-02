@@ -47,36 +47,42 @@ export default function Home() {
         </header>
 
         <h1 className="landing__title">Global Mindset Survey</h1>
-        <p className="landing__lede">An invitation to reflect on how you lead across cultures, markets and perspectives.</p>
-
-        <div className="slide-cards">
-          <article className="slide-card">
-            <CardRing />
+        
+        <article className="invite">
+          <CardRing />
+          <div className="invite__body">
             <p>
               Global Mindset has become an <strong>indispensable competency for business leaders</strong>: it broadens
               the ability to understand different cultures, markets and perspectives, supporting more strategic
               decisions focused on <strong>creating opportunities and mitigating risks</strong>.
             </p>
-          </article>
-          <article className="slide-card">
-            <CardRing />
             <p>
               We invite you to take part in this survey, which will identify <strong>your level of Global Mindset</strong>{' '}
               and offer <strong>practical contributions</strong> so you can keep developing this competency.
             </p>
-          </article>
-        </div>
 
-        <div className="landing__cta">
-          {TALLY_FORM_URL ? (
-            <button type="button" className="btn btn--cta" onClick={start} disabled={starting}>
-              {starting ? 'Opening the survey…' : 'Take part!'}
-            </button>
-          ) : (
-            <p className="notice notice--error" role="alert">The questionnaire link has not been configured yet.</p>
-          )}
-          <span className="landing__note">9 questions · your results appear as soon as you finish</span>
-        </div>
+            <div className="invite__dims" aria-label="What the survey measures">
+              <span className="invite__dims-label">What it measures</span>
+              <ul>
+                <li><i style={{ background: 'var(--lilac)' }} />Intellectual Capital</li>
+                <li><i style={{ background: 'var(--plum)' }} />Emotional Capital</li>
+                <li><i style={{ background: 'var(--orange)' }} />Social Capital</li>
+              </ul>
+            </div>
+
+            <div className="invite__cta">
+              {TALLY_FORM_URL ? (
+                <button type="button" className="btn btn--cta" onClick={start} disabled={starting}>
+                  {starting ? 'Opening the survey…' : 'Take part!'}
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" /></svg>
+                </button>
+              ) : (
+                <p className="notice notice--error" role="alert">The questionnaire link has not been configured yet.</p>
+              )}
+              <span className="invite__note">9 questions · your results appear as soon as you finish</span>
+            </div>
+          </div>
+        </article>
       </div>
 
       <footer className="landing__foot">
